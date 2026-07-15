@@ -1,38 +1,49 @@
 /**
  * ThemeSelector — Multi-theme system for Portfolio
- * Themes: midnight | arctic | forest | dusk
+ * Themes: light | dark | slate | graphite | sage
  * Persists via localStorage. Applied on <html> via data-theme attribute.
  */
 
 const THEMES = [
   {
-    id: 'midnight',
-    label: 'Midnight',
-    swatch: 'linear-gradient(135deg, #0ea5e9, #8b5cf6)',
-    swatchBorder: 'rgba(255,255,255,0.15)',
+    id: 'light',
+    label: 'Studio Light',
+    canvas: '#F5F0E8',
+    ink: '#2A241F',
+    accent: '#C2622E',
   },
   {
-    id: 'arctic',
-    label: 'Arctic',
-    swatch: 'linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%)',
-    swatchBorder: '#c7d2fe',
+    id: 'dark',
+    label: 'Studio Dark',
+    canvas: '#1E1A16',
+    ink: '#F2EBE0',
+    accent: '#E0925C',
   },
   {
-    id: 'forest',
-    label: 'Forest',
-    swatch: 'linear-gradient(135deg, #10b981, #059669)',
-    swatchBorder: 'rgba(255,255,255,0.15)',
+    id: 'slate',
+    label: 'Slate',
+    canvas: '#EEF1F4',
+    ink: '#20262E',
+    accent: '#3D6FB4',
   },
   {
-    id: 'dusk',
-    label: 'Dusk',
-    swatch: 'linear-gradient(135deg, #f472b6, #a855f7)',
-    swatchBorder: 'rgba(255,255,255,0.15)',
+    id: 'graphite',
+    label: 'Graphite',
+    canvas: '#15181D',
+    ink: '#E8EDF2',
+    accent: '#6FA3E0',
+  },
+  {
+    id: 'sage',
+    label: 'Sage',
+    canvas: '#EFF2EC',
+    ink: '#232B24',
+    accent: '#5C7A5E',
   },
 ];
 
 const STORAGE_KEY = 'portfolio-theme';
-const DEFAULT_THEME = 'midnight';
+const DEFAULT_THEME = 'light';
 const TRANSITION_CLASS = 'theme-transitioning';
 const TRANSITION_DURATION = 400;
 
@@ -83,7 +94,7 @@ class ThemeSelector {
   // ─── Widget Construction ─────────────────────────────────
 
   _buildWidget() {
-    const nav = document.querySelector('.nav-inner');
+    const nav = document.querySelector('.nav-right') || document.querySelector('.nav-inner');
     if (!nav) return;
 
     // Create wrapper
@@ -122,7 +133,11 @@ class ThemeSelector {
       option.setAttribute('data-theme-value', theme.id);
       option.setAttribute('tabindex', '-1');
       option.innerHTML = `
-        <span class="theme-swatch" style="background:${theme.swatch};border-color:${theme.swatchBorder};" aria-hidden="true"></span>
+        <span class="theme-swatch-trio" aria-hidden="true">
+          <span class="theme-swatch-dot" style="background:${theme.canvas};"></span>
+          <span class="theme-swatch-dot" style="background:${theme.ink};"></span>
+          <span class="theme-swatch-dot" style="background:${theme.accent};"></span>
+        </span>
         <span class="theme-option-label">${theme.label}</span>
         <svg class="theme-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Active">
           <polyline points="20 6 9 17 4 12"></polyline>
